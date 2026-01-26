@@ -28,6 +28,7 @@ body {
   margin: auto;
   padding: 40px 20px;
   line-height: 1.7;
+  transition: all 0.3s ease;
 }
 
 /* ==============================
@@ -39,7 +40,17 @@ body {
   margin-bottom: 60px;
 }
 
-.nav-buttons { display: flex; gap: 16px; background-color: var(--card-bg); padding: 16px 32px; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08); /* độ nổi dày hơn */ transition: box-shadow 0.3s ease; }
+.nav-buttons {
+  display: flex;
+  gap: 16px;
+  background-color: var(--card-bg);
+  padding: 16px 32px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06),
+              0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}
 
 .nav-buttons a {
   display: inline-block;
@@ -70,6 +81,12 @@ header {
   background: var(--primary);
   border-radius: 16px;
   color: #fff;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 header h1 {
@@ -127,7 +144,16 @@ section h2::before {
   border-radius: 4px;
 }
 
-.card-section { background-color: var(--card-bg); padding: 32px; border-radius: 16px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.06); border: 1px solid var(--border); margin-bottom: 60px; }
+.card-section {
+  background-color: var(--card-bg);
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04),
+              0 8px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border);
+  margin-bottom: 60px;
+  transition: all 0.3s ease;
+}
 
 /* ==============================
    SKILLS
@@ -141,11 +167,11 @@ ul {
 }
 
 ul li {
-  background: var(--card-bg);
+  background: var(--bg-soft);
   padding: 14px 18px;
   border-radius: 10px;
-  font-weight: 500;
-  color: var(--text-main);
+  font-weight: 600;
+  color: var(--primary);
   border: 1px solid var(--border);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
@@ -182,6 +208,15 @@ ul li {
 .project a {
   display: inline-block;
   margin-top: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.project a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
 }
 
 /* ==============================
@@ -191,9 +226,8 @@ ul li {
   background-color: var(--card-bg);
   padding: 40px;
   border-radius: 16px;
-  box-shadow:
-    0 4px 8px rgba(0, 0, 0, 0.04),
-    0 8px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04),
+              0 8px 20px rgba(0, 0, 0, 0.06);
   border: 1px solid var(--border);
 }
 
@@ -248,6 +282,10 @@ button:hover {
   background: var(--accent);
 }
 
+button:active {
+  transform: scale(0.98);
+}
+
 .contact-info {
   font-size: 0.95rem;
   color: var(--text-muted);
@@ -261,4 +299,55 @@ button:hover {
 
 .contact-info a:hover {
   text-decoration: underline;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+@media (max-width: 600px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+  }
+
+  header p {
+    font-size: 1rem;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+  }
+
+  .nav-buttons a {
+    width: 100%;
+    text-align: center;
+  }
+
+  section h2 {
+    font-size: 1.5rem;
+  }
+
+  ul {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  input, textarea {
+    min-width: 100%;
+  }
+
+  button {
+    width: 100%;
+    text-align: center;
+  }
 }
